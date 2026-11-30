@@ -136,7 +136,7 @@ The following performance categories **shall** be addressed when applicable to t
 - Time accuracy relative to a declared reference.
 - Time stability.
 - Frequency stability.
-- Phase noise for periodic frequency outputs where applicable.
+- Frequency-output jitter or wander, when declared or required by an applicable output specification (see 6.6).
 - Pulse and event time error and timing variation where applicable.
 - Noise transfer from each receive interface used for synchronization to each applicable providing interface.
 - Noise tolerance of each receive interface used for synchronization.

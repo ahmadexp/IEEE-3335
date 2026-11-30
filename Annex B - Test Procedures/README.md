@@ -121,11 +121,11 @@ Acquire a continuous phase or time-error record for a duration sufficient to sup
 
 Acquire the time-error sequence at the declared measurement point and compute MTIE for the stated observation intervals. Record total data length, sample interval, window implementation, missing-data treatment, and preprocessing. Compare each applicable interval with the declared bound.
 
-### B.4.4 Phase noise
+### B.4.4 Frequency output stability
 
-Measure the declared carrier with an analyzer configuration whose residual floor is characterized. Record offset range, resolution and measurement bandwidths, cross-correlation settings, averaging, spurs, and instrument floor. Compare the trace with the declared mask or points.
+Measure at the declared frequency providing-interface point using the stated reference, termination, operating mode, and environmental conditions. Acquire timing observations with adequate bandwidth and duration for the metric. Record the instrument floor and reference uncertainty, sampling and filtering, missing observations, and any removal of offset or drift permitted by the method.
 
-If the applicable performance profile instead specifies time-domain jitter or wander, evaluate that quantity using its stated bandwidth and method. For a converted result, retain the conversion assumptions, filtering, integration limits, and uncertainty. Do not infer compliance with every point of a spectral mask from an integrated statistic alone.
+For jitter, apply the specified measurement band and compare the stated statistic with the corresponding limit. For wander, compute the specified time-domain measure, such as MTIE or TDEV, at the applicable intervals and compare it with its own bound or mask. Report fractional frequency offset separately over the stated averaging interval when evaluating a frequency-offset claim. Apply the decision rule in 6.3 to each result. An observation stream that does not resolve the specified jitter band is not evidence of compliance with that limit.
 
 ### B.4.5 Pulse timing variation
 
