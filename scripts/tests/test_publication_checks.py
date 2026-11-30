@@ -222,5 +222,23 @@ class RodneyRevisionChecks(unittest.TestCase):
         self.assertEqual([int(i) for i, _, flag, _ in rows if flag == "Yes"], [4, 5, 6, 10, 15])
 
 
+class OutputStabilityChecks(unittest.TestCase):
+    def test_base_index_has_no_spectral_measurement_mandate(self):
+        for source in requirements_index.ACTIVE_FILES:
+            rows, _ = requirements_index.extract_requirements(source)
+            for row in rows:
+                with self.subTest(source=source, line=row.line):
+                    self.assertNotRegex(row.text.lower(), r"phase[- ]noise|spectral mask")
+
+    def test_time_domain_evidence_is_conditional_on_output_claim(self):
+        rows, _ = requirements_index.extract_requirements("06 - Performance Specifications/README.md")
+        stability = [row.text for row in rows if row.section.startswith("6.6 ")]
+        self.assertTrue(any(re.match(
+            r"When jitter or wander is declared or required for a frequency output, "
+            r"the supplier shall evaluate the time-domain metric", row
+        ) for row in stability))
+        self.assertFalse(any(re.search(r"(?i)profile shall specify .*jitter", row) for row in stability))
+
+
 if __name__ == "__main__":
     unittest.main()

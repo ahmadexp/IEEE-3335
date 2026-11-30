@@ -12,7 +12,7 @@ No single metric characterizes every aspect of a TimeCard. A useful declaration 
 | Bounded time variation | MTIE |
 | Stochastic time variation | TDEV |
 | Fractional-frequency stability | ADEV or modified ADEV |
-| Spectral purity of a periodic output | Phase noise |
+| Jitter or wander of a frequency output | Defined jitter statistic or wander metric, such as MTIE or TDEV, over the specified bandwidth or intervals |
 | Pulse or event timing | Time error and an explicitly defined timing-variation statistic |
 | Transfer of input timing variation to an output | Noise-transfer response, gain, bandwidth, peaking, or mask |
 | Accepted input timing variation without a declared loss of function | Noise-tolerance threshold or mask |
@@ -56,11 +56,9 @@ MTIE is expressed in seconds, with labelled submultiples permitted. It measures 
 
 ## A.5 Phase noise
 
-Single-sideband phase noise $\mathcal{L}(f)$ describes noise power in a 1 Hz bandwidth at offset frequency $f$ from a carrier, relative to carrier power, and is normally reported in dBc/Hz. A declaration should identify carrier frequency, offset-frequency range, resolution and measurement bandwidths, cross-correlation settings if used, instrument floor, and any spurs excluded from the noise trace.
+Single-sideband phase noise $\mathcal{L}(f)$ characterizes phase fluctuations near a periodic carrier as a function of offset frequency $f$ and is commonly expressed in dBc/Hz (IEEE Std 1139-2022 [2]). It is useful for oscillator and frequency-reference characterization. At a TimeCard output, the local oscillator is only one contributor; disciplining, distribution, and the interface itself can change the timing variation observed there.
 
-Phase noise is a frequency-domain metric. It should not be substituted for a time-domain jitter, ADEV, TDEV, or MTIE result without a stated conversion method and integration limits.
-
-An application standard may instead specify a time-domain assessment of the output. That assessment characterizes its stated quantity; it does not automatically verify a spectral mask. A domain conversion depends on the spectrum, weighting or filtering, integration limits, and applicable assumptions, as discussed in [B16]. Different spectra can yield the same integrated result.
+An application specification can assess the delivered signal in the time domain. Each statistic describes a different property. For example, TDEV summarizes time fluctuations with an averaging-time-dependent weighting; it does not recover a unique phase-noise spectrum. A spectrum can be used to estimate band-limited RMS time jitter with an identified carrier frequency, integration band and weighting [B16]. Different spectra can yield the same integrated value, so an RMS jitter result alone does not verify a pointwise spectral mask.
 
 ## A.6 Pulse and event timing variation
 

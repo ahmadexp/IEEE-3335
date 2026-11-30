@@ -39,7 +39,7 @@ For an input-to-output comparison, the evaluator **shall** identify the two meas
 
 When comparing a measured result with a declared limit, the evaluator **shall** state the decision rule, including how measurement uncertainty affects the conclusion when the uncertainty interval crosses the limit.
 
-If time jitter is reported, the supplier **shall** identify the jitter metric, measurement bandwidth, sample population, and statistical calculation. Constant time error, dynamic time error, phase noise, MTIE, TDEV, ADEV, noise transfer, and noise tolerance describe different quantities.
+If time-domain jitter or wander is reported, the supplier **shall** identify the metric, reference model, measurement bandwidth and filtering, sampling method, observation or averaging intervals as applicable, and statistical calculation. Constant time error, dynamic time error, jitter, wander, MTIE, TDEV, ADEV, noise transfer, and noise tolerance describe different quantities.
 
 ## 6.4 Time Error and Noise Response
 
@@ -94,7 +94,7 @@ Suppliers **shall** report MTIE for time outputs or timestamp streams for which 
 
 Suppliers should report TDEV for time outputs or timestamp streams where stochastic time deviation is operationally relevant. TDEV declarations **shall** include averaging intervals and the method used to compute the result.
 
-## 6.6 Frequency Stability and Phase Noise
+## 6.6 Frequency Stability
 
 Frequency stability declarations **shall** characterize the frequency output or local timing function at a declared measurement point over one or more averaging intervals. Characterization of inaccessible internal components is not required independently of a claim about those components.
 
@@ -102,9 +102,9 @@ Suppliers **shall** report frequency accuracy and temperature stability for the 
 
 Base conformance does not require an Allan deviation (ADEV) result. If ADEV is reported or required by a claimed profile, its declaration **shall** include the averaging intervals and measurement point. ADEV, TDEV, and fractional-frequency offset characterize different quantities and are not interchangeable.
 
-For periodic outputs such as 10 MHz, suppliers should report phase noise as a function of offset frequency. Phase-noise declarations **shall** identify carrier frequency, offset-frequency range, measurement bandwidth, instrument configuration, and measurement point.
+When jitter or wander is declared or required for a frequency output, the supplier **shall** evaluate the time-domain metric at the applicable output measurement point using the declared or specified test conditions and limit (see 6.1 and 6.3). A specification can use filtered jitter statistics, MTIE or TDEV for wander, or other defined time-domain measures. A wander result does not by itself establish a jitter limit or a frequency offset bound. See 6.5 for time stability of time outputs and timestamp streams.
 
-A claimed application profile may specify time-domain jitter or wander instead of a phase-noise requirement. The supplier **shall** identify the quantity actually evaluated and the applicable method. When a result is converted between time and frequency domains, the conversion **shall** identify its assumptions, weighting or filtering, integration limits, and uncertainty. An integrated time-domain result **shall** not be represented as verification of a spectral mask unless the method establishes compliance with that mask over its specified offset-frequency range.
+Base conformance does not require frequency-domain phase-noise measurements of a TimeCard output or its internal oscillator. If a claimed external specification sets a spectral limit, evaluation of that limit remains part of that claim under 4.6. A time-domain result can be used only if it establishes compliance with the specified limit by a method permitted by that specification.
 
 ## 6.7 Pulse and Event Timing
 
@@ -187,7 +187,7 @@ The following checklist summarizes 6.1 through 6.10 for use in a datasheet or co
 | TimeCard timestamp accuracy | Event marker and measurement point, reference timescale, synchronization source, bounded timestamp error, resolution, granularity, corrections, latency, uncertainty |
 | Time stability | MTIE and applicable TDEV intervals, measurement point, state, environmental profile |
 | Frequency stability | Frequency accuracy, temperature stability, applicable ADEV intervals, measurement point |
-| Phase noise | Carrier frequency, offset-frequency range, measurement bandwidth, phase-noise curve or limits |
+| Output jitter or wander (when applicable) | Metric and bound or mask, output measurement point, reference model, filtering and bandwidth, sampling, applicable observation or averaging intervals |
 | Pulse timing | Edge definition, pulse width, rise/fall time, time-error bound and timing-variation statistic, sampling and bandwidth, alignment to unified timescale |
 | Noise transfer | Input and output measurement points, stimulus, operating state, transfer response or mask, bandwidth, uncertainty |
 | Noise tolerance | Input measurement point and nominal conditions, stimulus and duration, acceptance criteria, tolerance mask or threshold, uncertainty |

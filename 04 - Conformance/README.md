@@ -61,7 +61,7 @@ A reference derived from UTC(k) may be conveyed by a declared pulse, frequency, 
 
 ## 4.6 Performance Conformance Strategy
 
-Base conformance to this standard requires the bounded and reproducible performance reporting specified in Clause 6. It does not require a universal numeric minimum time-accuracy, frequency-stability, phase-noise, jitter, or holdover class.
+Base conformance to this standard requires the bounded and reproducible performance reporting specified in Clause 6. It does not prescribe a universal numeric performance class for time accuracy, stability, jitter, wander, or holdover. The performance limits of an applicable interface or claimed class still apply.
 
 An industry or procurement profile can set the limits for its application. A supplier reports what the identified product supports; it need not design a class or set targets for an industry. If a supplier uses its own class designation, the conformance statement **shall** distinguish it from an externally specified class. The identifying details for a class or mask claim are specified in 6.1.
 
