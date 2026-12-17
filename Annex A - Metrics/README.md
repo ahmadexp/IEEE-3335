@@ -11,7 +11,7 @@ No single metric characterizes every aspect of a TimeCard. A useful declaration 
 | Offset from a reference timescale | Time error with a stated bound or statistic |
 | Bounded time variation | MTIE |
 | Stochastic time variation | TDEV |
-| Fractional-frequency stability | ADEV or modified ADEV |
+| Fractional-frequency stability | ADEV |
 | Jitter or wander of a frequency output | Defined jitter statistic or wander metric, such as MTIE or TDEV, over the specified bandwidth or intervals |
 | Pulse or event timing | Time error and an explicitly defined timing-variation statistic |
 | Transfer of input timing variation to an output | Noise-transfer response, gain, bandwidth, peaking, or mask |
