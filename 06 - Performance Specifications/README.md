@@ -92,8 +92,6 @@ Time stability declarations **shall** characterize variation of the TimeCard tim
 
 Suppliers **shall** report MTIE for time outputs or timestamp streams for which bounded time-error variation is claimed, or when required by a claimed performance class. The MTIE declaration **shall** include observation intervals, measurement point, lock state, environmental conditions, and applicable limit or measured result. MTIE **shall** not be represented as an absolute time-error bound; absolute time-error declarations are specified in 6.4.1.
 
-**Proposed Option 2 text for working group review (not adopted).**
-
 When a supplier claims statistical time stability of the unified timescale, an output (including a frequency-only output), or a timestamp stream, the supplier **shall** characterize that stability using TDEV at the applicable measurement point, unless a claimed profile specifies another metric for that claim in place of TDEV. If a claimed profile requires TDEV, the supplier **shall** apply it as specified by that profile. TDEV may also be reported voluntarily. A TDEV declaration **shall** identify the measurement point, operating mode, reference, sampling interval, averaging intervals, and calculation method, including any filtering. See IEEE Std 1139-2022 [2] and 6.3.
 
 ## 6.6 Frequency Stability
@@ -101,8 +99,6 @@ When a supplier claims statistical time stability of the unified timescale, an o
 Frequency stability declarations **shall** characterize the frequency output or local timing function at a declared measurement point over one or more averaging intervals. Characterization of inaccessible internal components is not required independently of a claim about those components.
 
 Suppliers **shall** report frequency accuracy and temperature stability for the local timing function or for each frequency output for which a frequency-performance claim is made.
-
-**Proposed Option 2 text for working group review (not adopted).**
 
 When a supplier claims fractional-frequency stability for a frequency output or local timing function, the supplier **shall** characterize that stability using ADEV at the applicable measurement point, unless a claimed profile specifies another metric for that claim in place of ADEV. If a claimed profile requires ADEV, the supplier **shall** apply it as specified by that profile. ADEV may also be reported voluntarily. An ADEV declaration **shall** identify the measurement point, operating mode, reference, averaging intervals, and calculation method, including any filtering. See IEEE Std 1139-2022 [2] and 6.3. ADEV can characterize fractional-frequency stability in free-running or holdover operation. A result applies only to the stated mode and does not establish an absolute time-error or holdover bound (see 6.4.1 and 6.8). ADEV, TDEV, and fractional-frequency offset characterize different quantities and are not interchangeable.
 
